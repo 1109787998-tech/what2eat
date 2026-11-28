@@ -22,7 +22,8 @@ class Settings(BaseSettings):
         pool_timeout: 获取连接的最长等待时间，单位为秒。
         pool_pre_ping: 获取连接前是否检查连接是否仍然可用。
     """
-    # 第二阶段_用户认证安全密钥
+    # 第二阶段：用户认证安全密钥，从 .env 或环境变量读取 JWT_SECRET。
+    # 用于密码重置及账号验证令牌的签名与验证，实际密钥保存在本地环境配置中。
     jwt_secret: str
 
     app_name:str = "Waht to Eat" #在fastapi导入这个对象调用属性，页面里面就会显示这个名字

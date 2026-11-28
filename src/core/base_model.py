@@ -24,7 +24,7 @@ class Base(DeclarativeBase): #是 DeclartiveBase SQLAlchemy 的声明式基类�
     metadata = MetaData(                # MetaDate是 SQLAlchemy 提供的类 metadata是已有属性
     naming_convention = database_naming_convention
     )
-
+    
 
 # 创建公共时间
 class DateTimeMixin():

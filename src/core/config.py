@@ -22,6 +22,8 @@ class Settings(BaseSettings):
         pool_timeout: 获取连接的最长等待时间，单位为秒。
         pool_pre_ping: 获取连接前是否检查连接是否仍然可用。
     """
+    # 第二阶段_用户认证安全密钥
+    jwt_secret: str
 
     app_name:str = "Waht to Eat" #在fastapi导入这个对象调用属性，页面里面就会显示这个名字
     debug:bool = False #模式调试开关，开启fastapi调试模式，便于查看错误，关闭适合正式部署

@@ -27,7 +27,7 @@ SECRET = settings.jwt_secret
 
 # 02 定义 UserManager 类
 #客户注册、修改密码、查询用户信息时，需要一个专门处理用户业务的类
-#第一阶段我们自己编写了 DishService，这次通过继承第三方库提供的 BaseUserManager 获得用户业务处理能力
+#第一阶段我们自己编写了 DishService，这次通过继承第三方库提供的 BaseUserManager 获得用户业务处理能力，让用户业务管理实例同时具备操作用户表的能力
 #BaseUserManager[User, uuid.UUID]于明确管理的用户模型类型和用户 ID 类型
 class UserManager(UUIDIDMixin,BaseUserManager[User, uuid.UUID]):
     # 设置密码重置令牌的签名与验证密钥  

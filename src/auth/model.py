@@ -13,6 +13,7 @@ from sqlalchemy.orm import Mapped,mapped_column
 from fastapi_users_db_sqlalchemy.access_token import SQLAlchemyBaseAccessTokenTableUUID
 
 ##02 定义 User 类
+## 继承父类字段，自定义扩展name字段
 class User(SQLAlchemyBaseUserTableUUID,DateTimeMixin,Base):
     name:Mapped[str] = mapped_column(
         String(64),

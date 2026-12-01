@@ -31,13 +31,13 @@ class Settings(BaseSettings):
     # ===== 第二阶段：Redis 数据库配置 =====
     redis_host:str = "localhost" #Redis 服务器地址
     redis_port:int = 6379 # Redis 端口
-    redis_db:int = 0 # Redis 数据库编号
-    redis_password:int = 1 # Redis 密码
+    auth_redis_db:int = 0 # Redis 数据库编号
+    cache_redis_db: int = 1 # Redis 密码
     # 认证Redis连接地址
     @computed_field  #计算字段，不存放结果当场计算，
     @property #让方法变成属性
     def auth_redis_url(self)->str:
-        return f"redos://{self.redis_host}:{self.redis_port}/{self.auth_redis_db}"
+        return f"redis://{self.redis_host}:{self.redis_port}/{self.auth_redis_db}"
     # 缓存Redis连接地址
     @computed_field
     @property

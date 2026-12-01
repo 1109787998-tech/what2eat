@@ -8,11 +8,8 @@ from src.auth.router import register_fastapi_users_routes
 # 已经组装好的用户管理与认证实例
 from src.auth.user_manager import fastapi_users
 
-register_fastapi_users_routes(
-    app=FastAPI(),
-    user_manager=fastapi_users,
-)
 
+# ===== 02 创建应用实例 =====
 app = FastAPI(
     title="What2Eat",
     version="0.1.0",
@@ -21,11 +18,9 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
-app = FastAPI(
-    title = "What2Eat",
-    version = "0.1.0",
-    description = "菜品管理系统",
-    )
+# ===== 03 注册用户相关路由 =====
+register_fastapi_users_routes(app, fastapi_users)
 
 
+# ===== 04 注册菜品路由 =====
 app.include_router(router)

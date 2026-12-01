@@ -3,6 +3,8 @@
 from fastapi_users import FastAPIUsers
 # FastAPI应用类
 from fastapi import FastAPI
+# 自定义文档增强函数：为 OpenAPI 接口及响应头添加中文说明
+from src.core.openapi_docs import register_openapi_docs
 
 # 自定义的两个认证后端实例,这两个后端都完成了组装
 from src.auth.user_manager import (
@@ -61,3 +63,7 @@ def register_fastapi_users_routes(
         prefix="/users",
         tags=["users"],
     )
+
+    # 注册中文接口文档增强功能；打开 /docs 时才生成文档，
+    # 因此随后由 main.py 注册的菜品路由也会包含在文档中。
+    register_openapi_docs(app)

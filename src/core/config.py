@@ -22,9 +22,28 @@ class Settings(BaseSettings):
         pool_timeout: 获取连接的最长等待时间，单位为秒。
         pool_pre_ping: 获取连接前是否检查连接是否仍然可用。
     """
-    # 第二阶段：用户认证安全密钥，从 .env 或环境变量读取 JWT_SECRET。
-    # 用于密码重置及账号验证令牌的签名与验证，实际密钥保存在本地环境配置中。
+    # ===== 第二阶段：用户认证安全密钥===== 
+    '''
+    # 从 .env 或环境变量读取 JWT_SECRET。
+    # 用于密码重置及账号验证令牌的签名与验证，实际密钥保存在本地环境配置中。'''
     jwt_secret: str
+
+    # ===== 第二阶段：Redis 数据库配置 =====
+    redis_host:str = "localhost" #Redis 服务器地址
+    redis_port:int = 6379 # Redis 端口
+    redis_db:int = 0 # Redis 数据库编号
+    redis_password:int = 1 # Redis 密码
+    # 认证Redis连接地址
+    @computed_field  #计算字段，不存放结果当场计算，
+    @property #让方法变成属性
+    def auth_redis_url(self)->str:
+        return f"redos://{self.redis_host}:{self.redis_port}/{self.auth_redis_db}"
+    # 缓存Redis连接地址
+    @computed_field
+    @property
+    def cache_redis_url(self) -> str:
+        return f"redis://{self.redis_host}:{self.redis_port}/{self.cache_redis_db}"
+
 
     app_name:str = "Waht to Eat" #在fastapi导入这个对象调用属性，页面里面就会显示这个名字
     debug:bool = False #模式调试开关，开启fastapi调试模式，便于查看错误，关闭适合正式部署

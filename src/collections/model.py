@@ -13,9 +13,8 @@ from src.core.base_model import Base, DateTimeMixin
 
 # 类型检查时导入关联模型，避免运行时循环导入
 if TYPE_CHECKING:
-    from src.collections.model import User
+    from src.auth.model import User
     from src.dish.models import Dish
-
 
 # ===== 02 定义收藏夹数据库模型 =====
 class Collection(Base, DateTimeMixin):
@@ -76,24 +75,24 @@ class Collection(Base, DateTimeMixin):
         lazy="selectin",
     )
 
-    # ===== 06 定义收藏夹与菜品的中间表 =====
-    class CollectionDish(Base):
-        """收藏夹与菜品的多对多关系中间表。"""
-        __tablename__ = "collection_dish"
+# ===== 06 定义收藏夹与菜品的中间表 =====
+class CollectionDish(Base):
+    """收藏夹与菜品的多对多关系中间表。"""
+    __tablename__ = "collection_dish"
 
-        # 为数据库表添加中文说明
-        __table_args__ = ({"comment": "收藏-菜品 中间表"},)
+    # 为数据库表添加中文说明
+    __table_args__ = ({"comment": "收藏-菜品 中间表"},)
 
-        # 收藏夹 ID：引用收藏夹表的主键
-        # 收藏夹被删除时，自动删除对应的收藏关系
-        collection_id:Mapped[int] = mapped_column(
-            ForeignKey("collections.id", ondelete="CASCADE"),
-            primary_key=True
-        )
+    # 收藏夹 ID：引用收藏夹表的主键
+    # 收藏夹被删除时，自动删除对应的收藏关系
+    collection_id:Mapped[int] = mapped_column(
+        ForeignKey("collections.id", ondelete="CASCADE"),
+        primary_key=True
+    )
 
-        # 菜品 ID：引用菜品表的主键
-        # 菜品被删除时，自动删除对应的收藏关系
-        dish_id: Mapped[int] = mapped_column(
-            ForeignKey("dishes.id", ondelete="CASCADE"),
-            primary_key=True
-        )
+    # 菜品 ID：引用菜品表的主键
+    # 菜品被删除时，自动删除对应的收藏关系
+    dish_id: Mapped[int] = mapped_column(
+        ForeignKey("dishes.id", ondelete="CASCADE"),
+        primary_key=True
+    )

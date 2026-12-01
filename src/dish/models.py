@@ -1,11 +1,25 @@
 from sqlalchemy import Integer,String,Text
 from src.core.base_model import Base
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 from src.core.base_model import DateTimeMixin
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from src.collections.model import Collection
+
 
 
 class Dish(Base,DateTimeMixin):
     __tablename__ = "dishes"
+    collections: Mapped[list["Collection"]] = relationship(
+        # 访问收藏了当前菜品的所有 Collection 实例对象
+        "Collection",
+        # 通过中间表查找关联的收藏夹
+        secondary="collection_dish",
+        # 对应 Collection 类中的 dishes 属性
+        back_populates="dishes",
+    )
+
 
 
     id : Mapped[int] = mapped_column(

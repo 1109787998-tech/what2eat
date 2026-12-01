@@ -58,6 +58,11 @@ target_metadata = Base.metadata
 # my_important_option = config.get_main_option("my_important_option")
 # ... etc.
 
+# 第三阶段：导入收藏夹与中间表模型
+# 将两张新增表的结构登记到 Base.metadata 中
+from src.collections.model import Collection, CollectionDish
+
+
 
 def run_migrations_offline() -> None:
     """Run migrations in 'offline' mode.

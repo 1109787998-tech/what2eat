@@ -1,0 +1,84 @@
+<mxfile host="65bd71144e">
+    <diagram id="qlbVEGMlw5nhFTZn_PVD" name="第 1 页">
+        <mxGraphModel dx="549" dy="399" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="1iEwveFzkSbmGOkI21M7-12" edge="1" parent="1" source="1iEwveFzkSbmGOkI21M7-1" style="edgeStyle=none;html=1;" target="1iEwveFzkSbmGOkI21M7-10" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="1iEwveFzkSbmGOkI21M7-13" connectable="0" parent="1iEwveFzkSbmGOkI21M7-12" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;" value="1:N" vertex="1">
+                    <mxGeometry relative="1" x="-0.1185" y="1" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="1iEwveFzkSbmGOkI21M7-26" edge="1" parent="1" source="1iEwveFzkSbmGOkI21M7-6" style="edgeStyle=none;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="1iEwveFzkSbmGOkI21M7-17" value="N:N">
+                    <mxGeometry relative="1" x="-0.0451" y="-8" as="geometry">
+                        <mxPoint as="offset"/>
+                        <Array as="points">
+                            <mxPoint x="480" y="740"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="1iEwveFzkSbmGOkI21M7-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;code&gt;id&lt;/code&gt; — 用户主键&lt;/p&gt;&lt;p&gt;&lt;code&gt;email&lt;/code&gt; — 邮箱&lt;/p&gt;&lt;p&gt;&lt;code&gt;name&lt;/code&gt; — 昵称&lt;/p&gt;" vertex="1">
+                    <mxGeometry height="120" width="140" x="120" y="200" as="geometry"/>
+                </mxCell>
+                <mxCell id="1iEwveFzkSbmGOkI21M7-2" edge="1" parent="1" style="shape=link;html=1;" target="1iEwveFzkSbmGOkI21M7-1" value="">
+                    <mxGeometry relative="1" width="100" as="geometry">
+                        <mxPoint x="120" y="220" as="sourcePoint"/>
+                        <mxPoint x="220" y="220" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="1iEwveFzkSbmGOkI21M7-4" parent="1" style="line;strokeWidth=1;html=1;perimeter=backbonePerimeter;points=[];outlineConnect=0;" value="" vertex="1">
+                    <mxGeometry height="10" width="140" x="120" y="220" as="geometry"/>
+                </mxCell>
+                <mxCell id="1iEwveFzkSbmGOkI21M7-5" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="user 用户表" vertex="1">
+                    <mxGeometry height="30" width="90" x="120" y="200" as="geometry"/>
+                </mxCell>
+                <mxCell id="1iEwveFzkSbmGOkI21M7-14" edge="1" parent="1" source="1iEwveFzkSbmGOkI21M7-6" style="edgeStyle=none;html=1;entryX=0.532;entryY=0.022;entryDx=0;entryDy=0;entryPerimeter=0;" target="1iEwveFzkSbmGOkI21M7-11" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="1iEwveFzkSbmGOkI21M7-16" connectable="0" parent="1iEwveFzkSbmGOkI21M7-14" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;" value="1：N" vertex="1">
+                    <mxGeometry relative="1" x="-0.0266" y="-1" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="1iEwveFzkSbmGOkI21M7-6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;p&gt;&lt;code style=&quot;color: rgb(63, 63, 63);&quot;&gt;id&lt;/code&gt;&lt;span style=&quot;color: rgb(63, 63, 63); background-color: transparent;&quot;&gt; — 收藏夹主键&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;code&gt;name&lt;/code&gt; — 收藏夹名称&lt;/p&gt;&lt;p&gt;&lt;code&gt;note&lt;/code&gt; — 备注&lt;/p&gt;&lt;p&gt;&lt;code&gt;user_id&lt;/code&gt; — 外键，关联 user.id&lt;/p&gt;" vertex="1">
+                    <mxGeometry height="175" width="160" x="110" y="410" as="geometry"/>
+                </mxCell>
+                <mxCell id="1iEwveFzkSbmGOkI21M7-7" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;p&gt;&lt;code&gt;collection_id&lt;/code&gt; — 外键，关联 collections.id&lt;/p&gt;&lt;p&gt;&lt;code&gt;dish_id&lt;/code&gt; — 外键，关联 dishes.id&lt;/p&gt;&lt;p&gt;两个字段共同组成联合主键&lt;/p&gt;" vertex="1">
+                    <mxGeometry height="180" width="160" x="115" y="660" as="geometry"/>
+                </mxCell>
+                <mxCell id="1iEwveFzkSbmGOkI21M7-8" parent="1" style="line;strokeWidth=1;html=1;perimeter=backbonePerimeter;points=[];outlineConnect=0;" value="" vertex="1">
+                    <mxGeometry height="10" width="160" x="110" y="430" as="geometry"/>
+                </mxCell>
+                <mxCell id="1iEwveFzkSbmGOkI21M7-9" parent="1" style="line;strokeWidth=1;html=1;perimeter=backbonePerimeter;points=[];outlineConnect=0;" value="" vertex="1">
+                    <mxGeometry height="10" width="160" x="115" y="675" as="geometry"/>
+                </mxCell>
+                <mxCell id="1iEwveFzkSbmGOkI21M7-10" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;p&gt;&lt;strong&gt;collection 收藏夹表&lt;/strong&gt;&lt;/p&gt;&lt;div&gt;&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="30" width="120" x="130" y="410" as="geometry"/>
+                </mxCell>
+                <mxCell id="1iEwveFzkSbmGOkI21M7-11" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;p&gt;&lt;strong&gt;collection&lt;/strong&gt;&lt;strong&gt;_&lt;/strong&gt;&lt;strong&gt;dish 中间表&lt;/strong&gt;&lt;/p&gt;&lt;div&gt;&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="40" width="160" x="105" y="650" as="geometry"/>
+                </mxCell>
+                <mxCell id="1iEwveFzkSbmGOkI21M7-17" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;&lt;code&gt;id&lt;/code&gt; — 菜品主键&lt;/p&gt;&lt;p&gt;&lt;code&gt;name&lt;/code&gt; — 菜品名称&lt;/p&gt;&lt;p&gt;&lt;code&gt;description&lt;/code&gt; — 菜品描述&lt;/p&gt;" vertex="1">
+                    <mxGeometry height="180" width="140" x="125" y="910" as="geometry"/>
+                </mxCell>
+                <mxCell id="1iEwveFzkSbmGOkI21M7-19" parent="1" style="line;strokeWidth=1;html=1;perimeter=backbonePerimeter;points=[];outlineConnect=0;" value="" vertex="1">
+                    <mxGeometry height="10" width="140" x="125" y="930" as="geometry"/>
+                </mxCell>
+                <mxCell id="1iEwveFzkSbmGOkI21M7-23" edge="1" parent="1" source="1iEwveFzkSbmGOkI21M7-20" style="edgeStyle=none;html=1;" target="1iEwveFzkSbmGOkI21M7-7" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="1iEwveFzkSbmGOkI21M7-24" connectable="0" parent="1iEwveFzkSbmGOkI21M7-23" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;" value="1：N" vertex="1">
+                    <mxGeometry relative="1" x="-0.104" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="1iEwveFzkSbmGOkI21M7-20" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;p&gt;&lt;/p&gt;&lt;div&gt;&lt;/div&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;&lt;span&gt;&lt;strong&gt;dishes 菜品表&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;&lt;div&gt;&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="30" width="140" x="125" y="910" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

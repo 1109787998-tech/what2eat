@@ -11,6 +11,7 @@ if TYPE_CHECKING:
 
 class Dish(Base,DateTimeMixin):
     __tablename__ = "dishes"
+    #第三阶段 建立菜品与收藏夹的多对多关系
     collections: Mapped[list["Collection"]] = relationship(
         # 访问收藏了当前菜品的所有 Collection 实例对象
         "Collection",

@@ -2,13 +2,10 @@
 import uuid
 from typing import TYPE_CHECKING
 
-from sqlalchemy import UUID,ForeignKey, Integer, String, Text
+from sqlalchemy import UUID,ForeignKey, Integer, String, Text,UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from src.core.base_model import Base, DateTimeMixin
-
-
-
 
 
 # 类型检查时导入关联模型，避免运行时循环导入
@@ -21,6 +18,18 @@ class Collection(Base, DateTimeMixin):
     """收藏夹数据库模型，关联用户和菜品。"""
 
     __tablename__ = "collections"
+    
+    # 设置收藏夹表的联合唯一约束
+    # 允许不同用户创建同名收藏夹
+    # 限制同一用户重复创建同名收藏夹
+    __table_args__ = (
+        # 设置联合唯一约束，确保同一用户不能创建重复名称的收藏夹
+        UniqueConstraint(
+            "user_id",
+            "name"
+        ),
+    )
+
 
     id: Mapped[int] = mapped_column(
         Integer,
@@ -29,17 +38,15 @@ class Collection(Base, DateTimeMixin):
     )
     name: Mapped[str] = mapped_column(
         String(255),
-        unique=True,
-        nullable=False
+        nullable=False,
     )
     note: Mapped[str | None] = mapped_column(
         Text,
-        nullable=True
+        nullable=True,
     )
 
     # ===== 03 建立用户与收藏夹的关联 =====
-
-    # 定义 user_id 字段，用于保存当前收藏夹所属用户的 ID
+    # 定义 user_id 字段，引用user表的主键，建立收藏夹与用户的一对多关系
     user_id: Mapped[uuid.UUID] = mapped_column(
     # 定义数据库字段类型为 UUID
     # as_uuid=True：Python 中使用 uuid.UUID 对象处理该字段

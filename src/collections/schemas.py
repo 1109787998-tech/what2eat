@@ -46,7 +46,7 @@ class CollectionResponse(CollectionBase):
     dishes:list[DishResponse]
 
     # 允许 Pydantic 从 ORM 实例的属性中读取数据
-    {"from_attributes": True}
+    model_config = {"from_attributes": True}
 
 class CollectionQueryParams(BaseModel):
     ''' 校验搜索、排序和分页参数'''

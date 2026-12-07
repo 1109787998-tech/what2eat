@@ -58,7 +58,7 @@ class CollectionRepository:
         return item
 
 
-       # 根据ID获取收藏夹
+    # 根据ID获取收藏夹
     async def get_by_id(
         self,
         item_id: int,
@@ -260,6 +260,10 @@ class CollectionRepository:
             await self.session.rollback()
             raise
 
+        # 重新读取修改后的收藏夹数据
+        await self.session.refresh(collection)
+        # 将修改后的收藏夹实例返回给 Service 层
+        return collection
 
 # === 07移除收藏夹中的菜品 ====
     async def remove_dish_from_collection(
@@ -296,5 +300,8 @@ class CollectionRepository:
             # 提交失败时回滚事务
             await self.session.rollback()
             raise
-       
-       
+
+        # 重新读取修改后的收藏夹数据
+        await self.session.refresh(collection)
+        # 将修改后的收藏夹实例返回给 Service 层
+        return collection

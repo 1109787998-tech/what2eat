@@ -25,7 +25,9 @@ class User(SQLAlchemyBaseUserTableUUID,DateTimeMixin,Base):
         nullable=True,
     )
 
-    # ===== 三阶段 建立用户与收藏夹的一对多关系 =====
+    # ===== 第三阶段｜建立用户与收藏夹的一对多关系 =====
+    # collections：relationship() 定义的关联集合，包含该用户的 Collection 实例。
+    # back_populates='user' 与 Collection.user 配对，实现双向对象访问。
     collections: Mapped[list["Collection"]] = relationship(
         back_populates="user",
         # 设置 ORM 级联操作规则，包含关联对象的删除

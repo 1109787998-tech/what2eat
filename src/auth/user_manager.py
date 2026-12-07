@@ -167,16 +167,18 @@ fastapi_users = FastAPIUsers[User, uuid.UUID](
     get_user_manager,
     [redis_auth_backend,database_auth_backend]
 )
-#===== 扩展-收藏功能 =====
-#获取当前登录用户，是否登录，用id，收藏到哪个账号中
+# ===== 第三阶段｜获取当前登录用户 =====
+# current_user()：FastAPIUsers 实例方法，返回可供 Depends() 使用的认证依赖函数。
+# active=True 要求用户已登录且账号启用；请求执行时认证依赖返回 User ORM 实例。
+# 收藏夹 Router 使用 current_user.id 校验收藏夹归属。
 get_current_user = fastapi_users.current_user(
     active = True
 )
-#已登录、账号启用、账号已验证
+# 已登录、账号启用且账号已验证时，认证依赖才返回 User 实例。
 current_verified_user = fastapi_users.current_user(
     active = True, verified = True
 )
-#已登录、账号启用、拥有超级用户权限
+# 已登录、账号启用且具有超级用户权限时，认证依赖才返回 User 实例。
 current_superuser = fastapi_users.current_user(
     active = True,superuser = True
 )

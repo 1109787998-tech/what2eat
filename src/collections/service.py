@@ -1,30 +1,35 @@
+# ===== 01 导入功能模块 =====
+# Repository 类提供七种收藏夹数据库操作；Schemas 类提供请求/响应数据结构。
 from src.collections.repository import CollectionRepository
 from src.collections.schemas import (
     CollectionCreate,
     CollectionUpdate,
     CollectionResponse
 )
+# User：认证系统返回的用户 ORM 模型类。
 from src.auth.model import User
 
+# IntegrityError：数据库约束异常；HTTPException：FastAPI 接口异常类。
 from sqlalchemy.exc import IntegrityError
 from fastapi import HTTPException
 
-# 定义类与初始化方法
+# ===== 02 Service 类与初始化 =====
 class CollectionService:
-    """收藏夹业务逻辑层"""
+    """组织收藏夹业务，调用 Repository、转换模型并处理接口异常。"""
 
     def __init__(self, repository: CollectionRepository):
+        # 接收 Router 依赖函数创建的 CollectionRepository 实例，保存为实例属性。
         self.repository = repository
 
- # 创建收藏夹
+    # ===== 03 创建收藏夹 =====
     async def create_collection(
     self,
     data: CollectionCreate,
     current_user: User
     ) -> CollectionResponse:
-# 01｜转换请求数据
+        # model_dump()：Pydantic 实例方法，返回字段字典，如 {'name': '家常菜', 'note': None}。
         dict_data = data.model_dump()  # 将 Pydantic 模型转换为字典
-# 02｜调用Repository并处理异常
+        # 调用仓库 create(data, current_user)，接收保存后的 Collection ORM 实例。
         try:
             item = await self.repository.create(dict_data, current_user)
         except IntegrityError as exc:
@@ -32,16 +37,16 @@ class CollectionService:
             status_code=409,
             detail="收藏夹名称已存在或数据违反数据库约束"
         ) from exc
-# 03｜转换响应数据并返回
+        # model_validate()：Pydantic 类方法，读取 ORM 属性、校验并创建 CollectionResponse 实例。
         return CollectionResponse.model_validate(item)
 
-# 调用 Repository 查询收藏夹
+    # ===== 04 查询单个收藏夹 =====
     async def get_collection_by_id(
         self,
         item_id: int,
         current_user: User
     ) -> CollectionResponse:
-        # 调用 Repository 查询收藏夹
+        # get_by_id(item_id, current_user)：查询属于当前用户的收藏夹，返回 Collection 实例。
         try:
             item = await self.repository.get_by_id(
                 item_id, current_user
@@ -54,7 +59,7 @@ class CollectionService:
         # 将查询结果转换为 Pydantic 模型并返回
         return CollectionResponse.model_validate(item)
 
-#批量查询收藏夹
+    # ===== 05 批量查询收藏夹 =====
     async def list_collections(
         self,
         *,
@@ -65,6 +70,7 @@ class CollectionService:
         offset: int = 0,
         current_user: User)-> list[CollectionResponse]:
             
+        # * 后的形参必须按名称传入；get_all 返回 (列表, 总数)，此处进行元组解包。
         items, total = await self.repository.get_all(
             search=search,
             order_by=order_by,
@@ -74,27 +80,29 @@ class CollectionService:
             current_user=current_user
         )
 
+        # 列表推导式：逐个取出 Collection 实例，创建 CollectionResponse 实例并组成新列表。
+        # total 为分页前总数，当前接口暂不返回。
         return [
             CollectionResponse.model_validate(item) 
             for item in items
         ]
 
-# 更新收藏夹
+    # ===== 06 更新收藏夹 =====
     async def update_collection(
         self,
         item_id: int,
         data: CollectionUpdate,
         current_user: User
     ) -> CollectionResponse:
-    # 将 Pydantic 模型转换为字典
+        # model_dump()：将请求模型转换为仅含待修改字段的字典。
         update_data = data.model_dump(
-            #排除客户没有提供的字段
+            # exclude_unset=True：排除客户未提交的字段。
             exclude_unset=True,
-            #排除值为 None 的字段
+            # exclude_none=True：排除 None 值；当前规则不支持主动清空备注。
             exclude_none=True
             )
         try:
-        # 调用 Repository 更新收藏夹
+            # update(data, item_id, current_user)：返回修改后的 Collection ORM 实例。
             updated = await self.repository.update(
                 update_data,item_id, current_user
             )
@@ -109,15 +117,17 @@ class CollectionService:
                 detail="收藏夹名称已存在或数据违反数据库约束"
             ) from exc
         
+        # 按响应模型读取修改后的属性，包括 dishes 中的关联菜品，创建响应实例。
         return CollectionResponse.model_validate(updated)
 
-# 删除收藏夹
+    # ===== 07 删除收藏夹 =====
     async def delete_collection(
         self, 
         item_id:int,
         current_user: User) -> None:
 
         try:
+            # delete(item_id, current_user)：删除收藏夹及关联记录，成功时返回 None。
             await self.repository.delete(
             item_id, current_user
             )
@@ -127,7 +137,7 @@ class CollectionService:
                 detail=str(exc)
             ) from exc
 
-# 添加收藏菜品       
+    # ===== 08 添加收藏菜品 =====
     async def add_dish_to_collection(
         self,
         collection_id: int,
@@ -136,6 +146,7 @@ class CollectionService:
     ) -> CollectionResponse:
         
         try:
+            # 传入收藏夹 ID、菜品 ID 和 User 实例，获取更新后的 Collection 实例。
             result = await self.repository.add_dish_to_collection(
                 collection_id,
                 dish_id,
@@ -146,6 +157,7 @@ class CollectionService:
                 status_code=404,
                 detail=str(exc)
             ) from exc
+        # ValueError：Repository 检测到重复收藏时抛出，转换为 HTTP 409。
         except ValueError as exc:
             raise HTTPException(
                 status_code=409,
@@ -157,4 +169,5 @@ class CollectionService:
                 detail="收藏关系违反数据库约束"
             ) from exc
 
+        # 将修改后的收藏夹与关联菜品转换为响应模型，返回 Router。
         return CollectionResponse.model_validate(result)

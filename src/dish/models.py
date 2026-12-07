@@ -11,7 +11,9 @@ if TYPE_CHECKING:
 
 class Dish(Base,DateTimeMixin):
     __tablename__ = "dishes"
-    #第三阶段 建立菜品与收藏夹的多对多关系
+    # ===== 第三阶段｜建立菜品与收藏夹的多对多关系 =====
+    # collections：SQLAlchemy 关系集合，包含收藏当前菜品的 Collection 实例。
+    # relationship() 通过 secondary 指定中间表；增减关联后提交事务将修改中间表记录。
     collections: Mapped[list["Collection"]] = relationship(
         # 访问收藏了当前菜品的所有 Collection 实例对象
         "Collection",

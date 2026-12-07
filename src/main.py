@@ -1,6 +1,7 @@
 #第一阶段
 from fastapi import FastAPI
 from src.dish.router import router
+
 # 第二阶段
 from src.lifespan import lifespan
 # 自定义函数：注册所有用户相关路由
@@ -8,6 +9,8 @@ from src.auth.router import register_fastapi_users_routes
 # 已经组装好的用户管理与认证实例
 from src.auth.user_manager import fastapi_users
 
+#第三阶段
+from src.collections.router import router as collection_router
 
 # ===== 02 创建应用实例 =====
 app = FastAPI(
@@ -24,3 +27,6 @@ register_fastapi_users_routes(app, fastapi_users)
 
 # ===== 04 注册菜品路由 =====
 app.include_router(router)
+
+# 注册收藏夹路由
+app.include_router(collection_router)

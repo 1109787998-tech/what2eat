@@ -150,7 +150,7 @@ database_auth_backend = AuthenticationBackend(
     get_strategy=get_database_strategy
 )
 
-# ===== 08 创建 Redis 认证方案 =====
+# ===== 09 创建 Redis 认证方案 =====
 # 创建认证后端实例
 # Bearer + RedisStrategy
 redis_auth_backend = AuthenticationBackend(

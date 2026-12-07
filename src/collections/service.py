@@ -16,15 +16,15 @@ class CollectionService:
     def __init__(self, repository: CollectionRepository):
         self.repository = repository
 
- # 01｜定义业务方法
+ # 创建收藏夹
     async def create_collection(
     self,
     data: CollectionCreate,
     current_user: User
     ) -> CollectionResponse:
-# 02｜转换请求数据
+# 01｜转换请求数据
         dict_data = data.model_dump()  # 将 Pydantic 模型转换为字典
-# 03｜调用Repository并处理异常
+# 02｜调用Repository并处理异常
         try:
             item = await self.repository.create(dict_data, current_user)
         except IntegrityError as exc:
@@ -32,10 +32,10 @@ class CollectionService:
             status_code=409,
             detail="收藏夹名称已存在或数据违反数据库约束"
         ) from exc
-# 04｜转换响应数据并返回
+# 03｜转换响应数据并返回
         return CollectionResponse.model_validate(item)
 
-#调用 Repository 查询收藏夹
+# 调用 Repository 查询收藏夹
     async def get_collection_by_id(
         self,
         item_id: int,

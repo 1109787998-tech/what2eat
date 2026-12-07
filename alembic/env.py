@@ -58,8 +58,9 @@ target_metadata = Base.metadata
 # my_important_option = config.get_main_option("my_important_option")
 # ... etc.
 
-# 第三阶段：导入收藏夹与中间表模型
-# 将两张新增表的结构登记到 Base.metadata 中
+# ===== 第三阶段｜注册收藏夹模型 =====
+# 导入 Collection、CollectionDish 类，将两张表登记到 Base.metadata。
+# target_metadata 引用同一元数据对象；autogenerate 据此比较 ORM 模型与数据库结构。
 from src.collections.model import Collection, CollectionDish
 
 

@@ -55,7 +55,7 @@ class CollectionService:
         return CollectionResponse.model_validate(item)
 
 #批量查询收藏夹
-    async def get_collection_by_id(
+    async def list_collections(
         self,
         *,
         search: str | None = None,
@@ -128,15 +128,15 @@ class CollectionService:
             ) from exc
 
 # 添加收藏菜品       
-    async def remove_dish_from_collection(
-    self,
-    collection_id: int,
-    dish_id: int,
-    current_user: User
+    async def add_dish_to_collection(
+        self,
+        collection_id: int,
+        dish_id: int,
+        current_user: User
     ) -> CollectionResponse:
-
+        
         try:
-            result = await self.repository.remove_dish_from_collection(
+            result = await self.repository.add_dish_to_collection(
                 collection_id,
                 dish_id,
                 current_user
@@ -146,30 +146,9 @@ class CollectionService:
                 status_code=404,
                 detail=str(exc)
             ) from exc
-        except IntegrityError as exc:
+        except ValueError as exc:
             raise HTTPException(
                 status_code=409,
-                detail="收藏关系违反数据库约束"
-            ) from exc
-
-        return CollectionResponse.model_validate(result)
-# 移除收藏菜品
-    async def remove_dish_from_collection(
-    self,
-    collection_id: int,
-    dish_id: int,
-    current_user: User
-    ) -> CollectionResponse:
-    
-        try:
-            result = await self.repository.remove_dish_from_collection(
-                collection_id,
-                dish_id,
-                current_user
-            )
-        except LookupError as exc:
-            raise HTTPException(
-                status_code=404,
                 detail=str(exc)
             ) from exc
         except IntegrityError as exc:

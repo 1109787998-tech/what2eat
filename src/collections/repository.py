@@ -218,29 +218,83 @@ class CollectionRepository:
 
    # ==== 08 添加菜品 ====
    # 添加菜品到收藏夹
-async def add_dish_to_collection(
-    self,
-    collection_id: int,
-    dish_id: int,
-    current_user: User
-) -> Collection:
-    #02. 获取收藏夹实例
-    await self.get_by_id(
-    collection_id, current_user
-    )  # 确保收藏夹属于当前用户
+    async def add_dish_to_collection(
+        self,
+        collection_id: int,
+        dish_id: int,
+        current_user: User
+    ) -> Collection:
+        
+        #02. 获取收藏夹实例
+        collection = await self.get_by_id(
+        collection_id, current_user
+        )  # 确保收藏夹属于当前用户
 
-    #03. 获取菜品实例
-    # 构建菜品查询语句
-    query = select(Dish).where(Dish.id == dish_id)
+        #03. 获取菜品实例
+        # 构建菜品查询语句
+        query = select(Dish).where(Dish.id == dish_id)
 
-    # 执行查询
-    result = await self.session.scalars(query)
+        # 执行查询
+        result = await self.session.scalars(query)
 
-    # 提取菜品实例
-    dish = result.one_or_none()
+        # 提取菜品实例
+        dish = result.one_or_none()
 
-    # 菜品不存在时抛出异常
-    if dish is None:
-        raise LookupError(f"菜品 {dish_id} 不存在")
+        # 菜品不存在时抛出异常
+        if dish is None:
+            raise LookupError(f"菜品 {dish_id} 不存在")
 
-    
+        #  判断是否重复收藏
+        if dish in collection.dishes:
+            raise ValueError("该菜品已经被收藏")
+
+        # 将查询得到的菜品实例添加到家常菜收藏夹的 dishes 关系属性中
+        # 建立两个 ORM 实例之间的收藏关系。
+        collection.dishes.append(dish)
+
+        try:
+        # 提交事务，真正删除数据
+            await self.session.commit()
+        except IntegrityError:
+            # 提交失败时回滚事务
+            await self.session.rollback()
+            raise
+
+
+# === 07移除收藏夹中的菜品 ====
+    async def remove_dish_from_collection(
+        self,
+        collection_id: int,
+        dish_id: int,
+        current_user: User
+    ) -> Collection:
+        #02. 获取收藏夹实例
+        collection = await self.get_by_id(
+        collection_id, current_user
+        )  # 确保收藏夹属于当前用户
+
+        #03. 获取菜品实例
+        # 构建菜品查询语句
+        query = select(Dish).where(Dish.id == dish_id)
+
+        #04. 执行查询
+        result = await self.session.scalars(query)
+
+        #05. 提取菜品实例
+        dish = result.one_or_none()
+
+
+        if dish not in collection.dishes:
+            raise LookupError("该菜品未被收藏")
+        # 从收藏夹中移除菜品
+        collection.dishes.remove(dish)  
+        # 提交事务，真正删除数据
+        try:
+        # 提交事务，真正删除数据
+            await self.session.commit()
+        except IntegrityError:
+            # 提交失败时回滚事务
+            await self.session.rollback()
+            raise
+       
+       

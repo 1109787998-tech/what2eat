@@ -103,3 +103,6 @@ class CollectionDish(Base):
         ForeignKey("dishes.id", ondelete="CASCADE"),
         primary_key=True
     )
+
+
+        

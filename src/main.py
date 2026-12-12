@@ -13,6 +13,9 @@ from src.auth.user_manager import fastapi_users
 # as：Python 导入别名关键字，用 collection_router 区分菜品 router 实例。
 from src.collections.router import router as collection_router
 
+# ===== 第四阶段｜导入天气查询 =====
+from src.weather.router import router as weather_router
+
 # ===== 02 创建应用实例 =====
 app = FastAPI(
     title="What2Eat",
@@ -32,3 +35,6 @@ app.include_router(router)
 # ===== 05 注册收藏夹路由 =====
 # include_router()：FastAPI 实例方法，接收 APIRouter 实例，将其七个接口注册到应用。
 app.include_router(collection_router)
+
+# ===== 05 注册天气路由 =====
+app.include_router(weather_router)

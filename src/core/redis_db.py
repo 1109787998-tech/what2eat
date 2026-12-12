@@ -36,3 +36,4 @@ async def get_auth_redis(request: Request
 async def get_cache_redis(request: Request
 ) -> Redis:
     return cast(Redis,request.state.cache_redis)
+

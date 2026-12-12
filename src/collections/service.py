@@ -1,5 +1,7 @@
 # ===== 01 导入功能模块 =====
 # Repository 类提供七种收藏夹数据库操作；Schemas 类提供请求/响应数据结构。
+from unittest import result
+
 from src.collections.repository import CollectionRepository
 from src.collections.schemas import (
     CollectionCreate,
@@ -170,4 +172,36 @@ class CollectionService:
             ) from exc
 
         # 将修改后的收藏夹与关联菜品转换为响应模型，返回 Router。
+        return CollectionResponse.model_validate(result)
+
+    # 移除收藏夹
+    async def remove_dish_from_collection(
+        self,
+        collection_id: int,
+        dish_id: int,
+        current_user: User
+    ) -> CollectionResponse:
+
+        try:
+            # 等待 Repository 完成移除操作，
+            # result 接收修改后的 Collection 实例。
+            result = await self.repository.remove_dish_from_collection(
+                collection_id,
+                dish_id,
+                current_user
+            )
+
+        except LookupError as exc:
+            raise HTTPException(
+                status_code=404,
+                detail=str(exc)
+            ) from exc
+
+        except IntegrityError as exc:
+            raise HTTPException(
+                status_code=409,
+                detail="收藏关系违反数据库约束"
+            ) from exc
+
+        # 读取 Collection 实例属性，校验并创建响应模型实例。
         return CollectionResponse.model_validate(result)

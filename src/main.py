@@ -16,6 +16,8 @@ from src.collections.router import router as collection_router
 # ===== 第四阶段｜导入天气查询 =====
 from src.weather.router import router as weather_router
 
+# ===== 第五阶段｜导入智能推荐路由 =====
+from src.recommendation.router import router as recommendation_router
 # ===== 02 创建应用实例 =====
 app = FastAPI(
     title="What2Eat",
@@ -36,5 +38,8 @@ app.include_router(router)
 # include_router()：FastAPI 实例方法，接收 APIRouter 实例，将其七个接口注册到应用。
 app.include_router(collection_router)
 
-# ===== 05 注册天气路由 =====
+# ===== 06 注册天气查询路由 =====
 app.include_router(weather_router)
+
+# ===== 07 注册智能推荐路由 =====
+app.include_router(recommendation_router)

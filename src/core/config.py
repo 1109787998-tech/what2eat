@@ -22,6 +22,14 @@ class Settings(BaseSettings):
         pool_timeout: 获取连接的最长等待时间，单位为秒。
         pool_pre_ping: 获取连接前是否检查连接是否仍然可用。
     """
+    # ===== 第五阶段：云端大模型配置 =====
+
+    deepseek_base_url: str = "https://api.deepseek.com"
+
+    deepseek_model: str = "deepseek-flash"
+
+    deepseek_api_key: str | None = None
+
     # ===== 第二阶段：用户认证安全密钥===== 
     '''
     # 从 .env 或环境变量读取 JWT_SECRET。

@@ -33,7 +33,14 @@ async def weather(
     
     data = await fetch_weather(client, city)
 
+    if data is None:
+        raise HTTPException(
+            status_code=404,
+            detail="未找到天气数据"
+        )
+
     return data
+
 # ===== 04 缓存查询接口 =====
 @router.get(
     "/cached",
